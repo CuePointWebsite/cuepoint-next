@@ -22,15 +22,18 @@ the e-mail stay at **Strato**.
 5. You get an address like `something.netlify.app`. That is the test site.
    (Site configuration → Change site name, e.g. `cuepoint`.)
 
-## Going live on cue-point.se (later, when the team approves)
+## Live setup (done 7 Dec 2026)
 
-1. Netlify: **Domain management → Add a domain** → `cue-point.se`
-   (and `www.cue-point.se`). Netlify shows which DNS records to set.
-2. Strato: **Domänadministration → cue-point.se → DNS** – change only the
-   **A record** (for `cue-point.se`) and the **CNAME** for `www`, as Netlify
-   says. **Do not touch MX records** – they are the e-mail.
-3. Netlify sets up https by itself.
+- **cue-point.se** is the main address. **www.cue-point.se** redirects to it.
+- Strato DNS: **A** record `cue-point.se` → `75.2.60.5`,
+  **CNAME** `www` → `cuepoint-next.netlify.app`. MX (e-mail) unchanged.
+- HTTPS: Let's Encrypt via Netlify, renews by itself. "Always use a secure
+  connection" is on.
+- Netlify project visibility: **Public** (production and previews).
 
-**Going back to Framer:** set the A/CNAME records back to Framer's values
-(write them down before step 2). Takes minutes up to a few hours.
-Keep the Framer subscription until the new site has run fine for a while.
+**Going back to Framer:** at Strato set the A record to `31.43.160.6` and the
+`www` CNAME to `sites.framer.app`. Keep the Framer subscription until the new
+site has run fine for a while.
+
+**Credits:** Netlify's free plan has monthly credits; each deploy (also
+previews) uses some. Bundle small changes into one pull request.

@@ -12,7 +12,7 @@
 
 export const site = {
     name: "CuePoint",
-    url: "https://www.cue-point.se",
+    url: "https://cue-point.se", // main address; www.cue-point.se redirects here (Netlify)
     email: "contact@cue-point.se",
     title: "CuePoint - Leadership - Presence - Collaboration - Adaptability",
     description:
