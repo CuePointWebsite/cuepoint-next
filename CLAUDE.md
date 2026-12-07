@@ -29,6 +29,11 @@ change anything. Talk to the team in **simple, short words**.
    `why-it-works`, `research`, `difference`, `spotlights` (Topics), `berlin-science-week`,
    `partners`, `contact`. Renaming one breaks the nav.
 
+8. **No media or text from authors without rights clearance** (`docs/rights/`,
+   ADR-0003). Check the register and the PR template. Never commit consent
+   forms, contracts or original large media.
+9. Be respectful: follow `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`.
+
 ## Code rules
 
 - CSS Modules next to each component + tokens in `app/globals.css`.

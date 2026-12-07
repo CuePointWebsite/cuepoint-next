@@ -48,6 +48,12 @@ Every section has a `.tsx` file (structure) and a `.module.css` file (look).
 **Screen sizes** (same as Framer): desktop ≥ 1200 px, tablet 810–1199 px,
 mobile < 810 px.
 
+## Project documentation
+
+Decisions (ADRs), intake workflow and rights: [`docs/adr/`](docs/adr/README.md),
+[`docs/process/`](docs/process/), [`docs/rights/`](docs/rights/). How to
+contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md). Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+
 ## Run it on your computer
 
 You need Node.js 22 (see `.nvmrc`).
