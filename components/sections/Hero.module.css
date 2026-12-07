@@ -5,7 +5,8 @@
 }
 .inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 589px);
+    /* text column as wide as its content; the image shrinks on small laptops */
+    grid-template-columns: auto minmax(0, 589px);
     justify-content: space-between;
     align-items: center;
     gap: 40px;
@@ -15,6 +16,12 @@
 }
 .text h1 {
     white-space: nowrap;
+}
+/* small laptops (1200–1330 px): slightly smaller title so text and image never touch */
+@media (min-width: 1200px) {
+    .text h1 {
+        font-size: clamp(60px, 5.4vw, 72px);
+    }
 }
 .lead {
     margin-top: 23px;
