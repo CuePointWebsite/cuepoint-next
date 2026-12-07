@@ -299,6 +299,29 @@ export function Intro() {
         return () => window.removeEventListener("keydown", onKey)
     }, [press, play])
 
+    // Start over: forget the level, clear the stage and begin with "f" again.
+    const reset = () => {
+        try {
+            sessionStorage.removeItem(LEVEL_KEY)
+            sessionStorage.removeItem(FREE_KEY)
+        } catch {}
+        freeRef.current = false
+        activeRef.current = 0
+        posRef.current = 0
+        highestRef.current = 0
+        hitsRef.current = 0
+        scored.current = true // nothing to answer until the next hop
+        expected.current = ""
+        setFree(false)
+        setActive(0)
+        setPos(0)
+        setTravel(null)
+        setHit(0)
+        setGoldRun(0)
+        setDrift(null)
+        setRisen([])
+    }
+
     // Tapping the stage: in free play it plays the letter nearest to the tap.
     const onTap = (e: React.MouseEvent) => {
         if (!freeRef.current) return press()
@@ -420,6 +443,19 @@ export function Intro() {
                             </g>
                         )}
                     </g>
+                </svg>
+            </button>
+            <button
+                type="button"
+                className={styles.reset}
+                onClick={(e) => {
+                    reset()
+                    e.currentTarget.blur()
+                }}
+                aria-label="Start over"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5a7 7 0 1 1-6.7 9h2.1A5 5 0 1 0 12 7v3L7 6l5-4z" />
                 </svg>
             </button>
         </div>

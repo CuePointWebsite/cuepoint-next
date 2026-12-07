@@ -206,6 +206,34 @@
     }
 }
 
+.reset {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(251, 247, 241, 0.16);
+    color: var(--cream);
+    cursor: pointer;
+    transition:
+        transform var(--t-hover) var(--ease-spring),
+        background 160ms;
+}
+.reset svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+.reset:hover {
+    transform: scale(1.1);
+    background: rgba(251, 247, 241, 0.28);
+}
+.reset:focus-visible,
 .scene:focus-visible {
     outline: 3px solid var(--cream);
     outline-offset: -6px;
