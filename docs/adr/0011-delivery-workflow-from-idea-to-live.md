@@ -38,8 +38,8 @@ We adopt one delivery path with explicit stages and human gates:
    protected by HTTP basic auth and `noindex`, so that the team can review the
    whole site before release. The test server is optional and does not replace
    the PR preview.
-5. **Review.** A member other than the author reviews and merges. Nobody merges
-   their own PR (ADR-0009).
+5. **Review.** A member other than the author approves the PR; GitHub enforces
+   this on `main` (ADR-0009). Nobody merges their own PR.
 6. **Release.** The merge to `main` publishes to production (Netlify,
    ADR-0010). Publishing stays a deliberate human step: bundle small changes
    into one PR to save Netlify credits.
@@ -77,7 +77,7 @@ Netlify to the Hetzner server is a separate decision and not needed now.
 - **Open points:**
   - Does the team want the Hetzner test server (domain/subdomain, who
     maintains it)?
-  - Enable branch protection on `main` (required review and `Build` check),
-    see ADR-0009.
+  - Branch protection on `main` is enabled (see the update in ADR-0009): every
+    change needs a review by another member and a passing `build` check.
   - Where agents run and how they access the intake (macOS blocks reading
     iCloud for some tools; may need explicit permission on each Mac).

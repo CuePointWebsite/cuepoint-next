@@ -49,3 +49,12 @@ free plan.
 - **Negative:** Everything committed is public and stays in history. Reviewers
   must watch for personal data, consent forms and unreleased material.
 - **Follow-ups:** Decide on enabling branch protection on `main`.
+
+## Update (2026-12-07): branch protection enabled
+
+Point 7 has been carried out. `main` is protected: changes only via pull
+request, one approving review from a member other than the author, the `build`
+check must pass, open conversations must be resolved, no force-push, no
+deletion. The rules apply to admins as well. To bypass them in an emergency a
+member must switch the protection off temporarily in the repository settings
+(Branches) and document it in the pull request.
