@@ -219,7 +219,7 @@ export const research = {
 
 export const difference = {
     label: "What makes CuePoint different",
-    title: "A training ground, not a lecture.",
+    title: "What jazz can teach us about working together.",
     text: "CuePoint offers a training environment for leadership and collaboration — not just a musical experience, or a talk about what business can learn from jazz.",
     items: [
         {
