@@ -147,16 +147,37 @@ export const whyItWorks = {
             "Jazz improvisation offers a particularly compelling setting for practising these capabilities under conditions of uncertainty.",
         ],
     },
+    // Independent examples at other schools – NOT partners, NOT evidence for CuePoint.
     schools: {
-        label: "An approach explored in leading business schools",
-        note: "Examples of related teaching approaches at other institutions. They are not partners of CuePoint.",
-        linkLabel: "Explore",
-        // TODO: add the links (url) for each programme.
+        label: "Precedents",
+        title: "Jazz and improvisation in management education.",
+        intro: "Leading business schools have used jazz and improvisation to teach leadership and teamwork. A few independent examples:",
+        note: "Independent programmes at other institutions, listed for context. They are not affiliated with CuePoint and are not evidence of its effectiveness.",
         items: [
-            { school: "Harvard Business School", title: "Jazz Improvisation & Management", url: "" },
-            { school: "Fordham University", title: "Syncopated Leadership", url: "" },
-            { school: "Carnegie Mellon", title: "Improv for Leaders", url: "" },
-            { school: "MIT Sloan", title: "Perspective-taking & Collaboration", url: "" },
+            {
+                school: "Harvard Business School",
+                title: "What Managers Can Learn from Jazz Improvisation",
+                text: "In the elective course Managing Human Capital, Professor Ethan Bernstein and jazz musician and scholar Frank Barrett use jazz improvisation as a model for the collaboration organisations need.",
+                url: "https://www.hbs.edu/news/stories/jazz-improvisation-video",
+            },
+            {
+                school: "MIT Sloan Executive Education",
+                title: "Unlocking the Power of Perspectives",
+                text: "A two-day course led by artist Aithan Shapira and Professor Wanda Orlikowski. It draws on the work of jazz musicians to explore how leaders hold multiple perspectives and collaborate through change.",
+                url: "https://executive.mit.edu/course/unlocking-the-power-of-perspectives/a046g00000PI9BuAAL.html",
+            },
+            {
+                school: "Fordham University, Gabelli School of Business",
+                title: "Improvising Leadership with Jazz at Lincoln Center",
+                text: "For two decades, the Syncopated Leadership workshop has had participants – most with little musical experience – write and perform a blues with professional musicians, to practise listening and adapting as a team.",
+                url: "https://digital.gabelli.fordham.edu/issue/spring-2026/improvising-leadership-with-jazz-at-lincoln-center-what-the-blues-can-teach-business-teams/",
+            },
+            {
+                school: "Johns Hopkins Carey Business School",
+                title: "Organizational Improvisation",
+                text: "An executive education seminar that aims to give leaders the mindset and skills to act in a dynamic and unpredictable business environment.",
+                url: "https://webapps.jhu.edu/carey_more_info/exec-ed-seminars/pdf/Organizational%20Improv.pdf",
+            },
         ],
     },
     research: {
