@@ -66,29 +66,48 @@ export function VideoCard({
         return () => io.disconnect()
     }, [])
 
-    // Glide between the card and the docked window (FLIP: animate from the old box to the new one).
+    // Glide between the card and the docked window. Every frame we measure where the
+    // stage would sit without any transform and move it from the start box to there,
+    // so the glide keeps up with the page while it is still scrolling.
     const wasDocked = useRef(false)
+    const glideFrame = useRef(0)
     useLayoutEffect(() => {
         const stage = stageRef.current
         const card = cardRef.current
         if (!stage || !card || wasDocked.current === docked) return
         wasDocked.current = docked
+        cancelAnimationFrame(glideFrame.current)
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        const from = docked ? card.getBoundingClientRect() : lastDockRect.current
-        const to = stage.getBoundingClientRect()
-        if (docked) lastDockRect.current = to
-        if (!from || !to.width) return
-        stage.animate(
-            [
-                {
-                    transformOrigin: "top left",
-                    transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
-                },
-                { transformOrigin: "top left", transform: "none" },
-            ],
-            { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-        )
+
+        stage.style.transformOrigin = "top left"
+        stage.style.transform = "none"
+        if (docked) lastDockRect.current = stage.getBoundingClientRect()
+        const fixedStart = docked ? null : lastDockRect.current
+        const duration = 650
+        const t0 = performance.now()
+
+        const frame = (now: number) => {
+            const p = Math.min((now - t0) / duration, 1)
+            const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2 // ease in-out cubic
+            stage.style.transform = "none"
+            const to = stage.getBoundingClientRect()
+            const from = fixedStart ?? card.getBoundingClientRect()
+            if (p < 1 && to.width && from.width) {
+                // Interpolate the box in place, then express it as a transform of the resting box.
+                const w = from.width + (to.width - from.width) * e
+                const h = from.height + (to.height - from.height) * e
+                const x = from.left + (to.left - from.left) * e
+                const y = from.top + (to.top - from.top) * e
+                stage.style.transform = `translate(${x - to.left}px, ${y - to.top}px) scale(${w / to.width}, ${h / to.height})`
+                glideFrame.current = requestAnimationFrame(frame)
+            } else {
+                stage.style.transform = ""
+                stage.style.transformOrigin = ""
+            }
+        }
+        frame(t0)
     }, [docked])
+    useEffect(() => () => cancelAnimationFrame(glideFrame.current), [])
 
     // Another video started: a docked window fades out first, then pauses.
     const dockedRef = useRef(false)
