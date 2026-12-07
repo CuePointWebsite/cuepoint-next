@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { announcePlay, onOtherPlay } from "./playCoordinator"
 import { VideoProgressBar } from "./VideoProgressBar"
 import styles from "./VideoCard.module.css"
@@ -16,6 +16,10 @@ import styles from "./VideoCard.module.css"
  *  - only one video plays at a time (see playCoordinator.ts)
  *  - after pausing, the current frame stays visible
  *  - when a video ends, the poster comes back
+ *
+ * Added: while a video plays and its card scrolls out of view, it glides into a
+ * small fixed window on the edge it left through (top when scrolling down,
+ * bottom when scrolling up). Starting another video fades the docked one out.
  */
 export function VideoCard({
     src,
@@ -36,8 +40,97 @@ export function VideoCard({
     const [started, setStarted] = useState(false)
     const [playing, setPlaying] = useState(false)
     const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null)
+    const cardRef = useRef<HTMLDivElement | null>(null)
+    const stageRef = useRef<HTMLDivElement | null>(null)
+    const [visible, setVisible] = useState(true)
+    const [side, setSide] = useState<"top" | "bottom">("bottom")
+    const [fading, setFading] = useState(false)
+    const fadeTimer = useRef<number | undefined>(undefined)
+    const lastDockRect = useRef<DOMRect | null>(null)
 
-    useEffect(() => onOtherPlay(() => videoRef.current, () => videoRef.current?.pause()), [])
+    // Playing but scrolled out of view -> the video stays as a small fixed window.
+    const docked = playing && !visible
+
+    useEffect(() => {
+        const el = cardRef.current
+        if (!el) return
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                // The card left through the top edge (scrolling down) or the bottom edge (scrolling up).
+                setSide(entry.boundingClientRect.top < 0 ? "top" : "bottom")
+                setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.95)
+            },
+            { threshold: [0, 0.95, 1] },
+        )
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
+
+    // Glide between the card and the docked window. Every frame we measure where the
+    // stage would sit without any transform and move it from the start box to there,
+    // so the glide keeps up with the page while it is still scrolling.
+    const wasDocked = useRef(false)
+    const glideFrame = useRef(0)
+    useLayoutEffect(() => {
+        const stage = stageRef.current
+        const card = cardRef.current
+        if (!stage || !card || wasDocked.current === docked) return
+        wasDocked.current = docked
+        cancelAnimationFrame(glideFrame.current)
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+        stage.style.transformOrigin = "top left"
+        stage.style.transform = "none"
+        if (docked) lastDockRect.current = stage.getBoundingClientRect()
+        const fixedStart = docked ? null : lastDockRect.current
+        const duration = 650
+        const t0 = performance.now()
+
+        const frame = (now: number) => {
+            const p = Math.min((now - t0) / duration, 1)
+            const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2 // ease in-out cubic
+            stage.style.transform = "none"
+            const to = stage.getBoundingClientRect()
+            const from = fixedStart ?? card.getBoundingClientRect()
+            if (p < 1 && to.width && from.width) {
+                // Interpolate the box in place, then express it as a transform of the resting box.
+                const w = from.width + (to.width - from.width) * e
+                const h = from.height + (to.height - from.height) * e
+                const x = from.left + (to.left - from.left) * e
+                const y = from.top + (to.top - from.top) * e
+                stage.style.transform = `translate(${x - to.left}px, ${y - to.top}px) scale(${w / to.width}, ${h / to.height})`
+                glideFrame.current = requestAnimationFrame(frame)
+            } else {
+                stage.style.transform = ""
+                stage.style.transformOrigin = ""
+            }
+        }
+        frame(t0)
+    }, [docked])
+    useEffect(() => () => cancelAnimationFrame(glideFrame.current), [])
+
+    // Another video started: a docked window fades out first, then pauses.
+    const dockedRef = useRef(false)
+    dockedRef.current = docked
+    useEffect(
+        () =>
+            onOtherPlay(
+                () => videoRef.current,
+                () => {
+                    const v = videoRef.current
+                    if (!v) return
+                    if (!dockedRef.current) return v.pause()
+                    setFading(true)
+                    window.clearTimeout(fadeTimer.current)
+                    fadeTimer.current = window.setTimeout(() => {
+                        v.pause()
+                        setFading(false)
+                    }, 400)
+                },
+            ),
+        [],
+    )
+    useEffect(() => () => window.clearTimeout(fadeTimer.current), [])
 
     const play = () => {
         const v = videoRef.current
@@ -49,7 +142,11 @@ export function VideoCard({
     const toggle = () => (videoRef.current?.paused ? play() : pause())
 
     return (
-        <div className={`${styles.card} ${styles[variant]} ${started ? styles.started : ""} ${className}`}>
+        <div ref={cardRef} className={`${styles.card} ${styles[variant]} ${started ? styles.started : ""} ${className}`}>
+            <div
+                ref={stageRef}
+                className={`${styles.stage} ${docked ? `${styles.docked} ${side === "top" ? styles.dockTop : ""}` : ""} ${fading ? styles.fading : ""}`}
+            >
             <video
                 ref={(el) => {
                     videoRef.current = el
@@ -103,6 +200,13 @@ export function VideoCard({
             >
                 {playing ? <PauseIcon /> : <PlayIcon />}
             </button>
+
+            {docked && (
+                <button type="button" className={styles.closeButton} onClick={pause} aria-label={`Close video: ${title}`}>
+                    ×
+                </button>
+            )}
+            </div>
         </div>
     )
 }
