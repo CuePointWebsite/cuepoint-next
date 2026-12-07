@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { announcePlay, onOtherPlay } from "./playCoordinator"
 import { VideoProgressBar } from "./VideoProgressBar"
 import styles from "./VideoCard.module.css"
@@ -16,6 +16,10 @@ import styles from "./VideoCard.module.css"
  *  - only one video plays at a time (see playCoordinator.ts)
  *  - after pausing, the current frame stays visible
  *  - when a video ends, the poster comes back
+ *
+ * Added: while a video plays and its card scrolls out of view, it glides into a
+ * small fixed window on the edge it left through (top when scrolling down,
+ * bottom when scrolling up). Starting another video fades the docked one out.
  */
 export function VideoCard({
     src,
@@ -36,8 +40,78 @@ export function VideoCard({
     const [started, setStarted] = useState(false)
     const [playing, setPlaying] = useState(false)
     const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null)
+    const cardRef = useRef<HTMLDivElement | null>(null)
+    const stageRef = useRef<HTMLDivElement | null>(null)
+    const [visible, setVisible] = useState(true)
+    const [side, setSide] = useState<"top" | "bottom">("bottom")
+    const [fading, setFading] = useState(false)
+    const fadeTimer = useRef<number | undefined>(undefined)
+    const lastDockRect = useRef<DOMRect | null>(null)
 
-    useEffect(() => onOtherPlay(() => videoRef.current, () => videoRef.current?.pause()), [])
+    // Playing but scrolled out of view -> the video stays as a small fixed window.
+    const docked = playing && !visible
+
+    useEffect(() => {
+        const el = cardRef.current
+        if (!el) return
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                // The card left through the top edge (scrolling down) or the bottom edge (scrolling up).
+                setSide(entry.boundingClientRect.top < 0 ? "top" : "bottom")
+                setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.95)
+            },
+            { threshold: [0, 0.95, 1] },
+        )
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
+
+    // Glide between the card and the docked window (FLIP: animate from the old box to the new one).
+    const wasDocked = useRef(false)
+    useLayoutEffect(() => {
+        const stage = stageRef.current
+        const card = cardRef.current
+        if (!stage || !card || wasDocked.current === docked) return
+        wasDocked.current = docked
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+        const from = docked ? card.getBoundingClientRect() : lastDockRect.current
+        const to = stage.getBoundingClientRect()
+        if (docked) lastDockRect.current = to
+        if (!from || !to.width) return
+        stage.animate(
+            [
+                {
+                    transformOrigin: "top left",
+                    transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+                },
+                { transformOrigin: "top left", transform: "none" },
+            ],
+            { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        )
+    }, [docked])
+
+    // Another video started: a docked window fades out first, then pauses.
+    const dockedRef = useRef(false)
+    dockedRef.current = docked
+    useEffect(
+        () =>
+            onOtherPlay(
+                () => videoRef.current,
+                () => {
+                    const v = videoRef.current
+                    if (!v) return
+                    if (!dockedRef.current) return v.pause()
+                    setFading(true)
+                    window.clearTimeout(fadeTimer.current)
+                    fadeTimer.current = window.setTimeout(() => {
+                        v.pause()
+                        setFading(false)
+                    }, 400)
+                },
+            ),
+        [],
+    )
+    useEffect(() => () => window.clearTimeout(fadeTimer.current), [])
 
     const play = () => {
         const v = videoRef.current
@@ -49,7 +123,11 @@ export function VideoCard({
     const toggle = () => (videoRef.current?.paused ? play() : pause())
 
     return (
-        <div className={`${styles.card} ${styles[variant]} ${started ? styles.started : ""} ${className}`}>
+        <div ref={cardRef} className={`${styles.card} ${styles[variant]} ${started ? styles.started : ""} ${className}`}>
+            <div
+                ref={stageRef}
+                className={`${styles.stage} ${docked ? `${styles.docked} ${side === "top" ? styles.dockTop : ""}` : ""} ${fading ? styles.fading : ""}`}
+            >
             <video
                 ref={(el) => {
                     videoRef.current = el
@@ -103,6 +181,13 @@ export function VideoCard({
             >
                 {playing ? <PauseIcon /> : <PlayIcon />}
             </button>
+
+            {docked && (
+                <button type="button" className={styles.closeButton} onClick={pause} aria-label={`Close video: ${title}`}>
+                    ×
+                </button>
+            )}
+            </div>
         </div>
     )
 }
