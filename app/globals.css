@@ -6,26 +6,28 @@
  *   desktop  ≥ 1200px
  */
 :root {
-    /* brand colours */
+    /* brand colours – the 9 colours from the Framer project */
     --purple: #6b5ca1;
-    --purple-soft: #877ab1; /* "Why it works" section */
-    --purple-topic: #867ab0;
-    --peach: #e8a688;
-    --salmon: #f6a389; /* "Team" section */
+    --peach: #f4997c; /* coral */
+    --black: #000;
+    --cream: #fbf7f1;
+    --ink: #1b1620;
     --yellow: #ffe2b6;
-    --yellow-soft: #fee4bb; /* "Berlin Science Week" section */
+    --grey: #6a6a6e;
     --terracotta: #c46c44;
     --lavender: #dcd5e0;
-    --cream: #fbf7f1;
-    --cream-2: #faf7f1;
-    --ink: #1a1220;
-    --ink-80: rgba(26, 18, 32, 0.8);
-    --ink-78: rgba(26, 18, 32, 0.78);
-    --ink-75: rgba(26, 18, 32, 0.75);
-    --ink-72: rgba(26, 18, 32, 0.72);
-    --ink-65: rgba(26, 18, 32, 0.65);
-    --grey: #6a6a6e;
-    --black: #000;
+
+    /* mixes of the brand colours (Framer uses them with opacity on cream) */
+    --purple-soft: color-mix(in srgb, var(--purple) 80%, var(--cream)); /* "Why it works", topic 02 */
+    --purple-topic: var(--purple-soft);
+    --salmon: color-mix(in srgb, var(--peach) 90%, var(--cream)); /* "Team", topic 06 */
+    --yellow-soft: var(--yellow);
+    --cream-2: var(--cream);
+    --ink-80: rgba(27, 22, 32, 0.8);
+    --ink-78: rgba(27, 22, 32, 0.78);
+    --ink-75: rgba(27, 22, 32, 0.75);
+    --ink-72: rgba(27, 22, 32, 0.72);
+    --ink-65: rgba(27, 22, 32, 0.65);
 
     /* fonts (set in app/layout.tsx) */
     --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
