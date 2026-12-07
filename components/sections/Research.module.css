@@ -1,0 +1,148 @@
+/* "The science behind the practice" – lavender section after "Why it works" */
+.section h2,
+.section h3 {
+    color: var(--ink);
+}
+.top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: end;
+}
+.topText {
+    display: grid;
+    gap: 20px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+.block {
+    margin-top: 88px;
+}
+.blockHead {
+    max-width: 760px;
+}
+.blockIntro {
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* precedents: numbered editorial list */
+.schools {
+    margin-top: 40px;
+    border-bottom: 1px solid rgba(27, 22, 32, 0.25);
+}
+.school {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 4fr) minmax(0, 7fr);
+    gap: 0 32px;
+    align-items: baseline;
+    padding: 28px 0;
+    border-top: 1px solid rgba(27, 22, 32, 0.25);
+}
+.schoolNo {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--terracotta);
+}
+.schoolName {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+.schoolTitle,
+.studyTitle {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.schoolTitle a,
+.studyTitle a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(27, 22, 32, 0.35);
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--t-hover) ease;
+}
+.schoolTitle a:hover,
+.studyTitle a:hover {
+    text-decoration-color: currentColor;
+}
+.arrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.7em;
+    transition: transform var(--t-hover) var(--ease-spring);
+}
+a:hover .arrow {
+    transform: translate(2px, -2px);
+}
+.schoolText,
+.studyText {
+    margin-top: 10px;
+    max-width: 620px;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-75);
+}
+
+/* selected research: two columns */
+.research {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+    margin-top: 40px;
+}
+.study {
+    padding: 24px 0;
+    border-top: 1px solid rgba(27, 22, 32, 0.25);
+}
+.studyTitle {
+    font-size: 22px;
+    line-height: 1.25;
+}
+.year {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+@media (max-width: 1199.98px) {
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+    .school {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+    .schoolName,
+    .schoolBody {
+        grid-column: 2;
+    }
+    .schoolBody {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 809.98px) {
+    .block {
+        margin-top: 56px;
+    }
+    .school {
+        grid-template-columns: 36px minmax(0, 1fr);
+        padding: 24px 0;
+    }
+    .schoolTitle {
+        font-size: 22px;
+    }
+    .research {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

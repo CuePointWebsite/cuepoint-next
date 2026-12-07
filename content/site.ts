@@ -139,14 +139,16 @@ export const whyItWorks = {
             title: "Professor Niklas Egels Zandén: What does it look like in practice?",
         },
     ],
-    science: {
-        label: "The science behind the practice",
-        title: "Beyond conventional leadership training.",
-        text: [
-            "Research on arts-based leadership development suggests that experiential engagement with the arts can foster self-awareness, interpersonal skills and new ways of thinking.",
-            "Jazz improvisation offers a particularly compelling setting for practising these capabilities under conditions of uncertainty.",
-        ],
-    },
+}
+
+/** "The science behind the practice" – its own lavender section after "Why it works". */
+export const research = {
+    label: "The science behind the practice",
+    title: "Beyond conventional leadership training.",
+    text: [
+        "Research on arts-based leadership development suggests that experiential engagement with the arts can foster self-awareness, interpersonal skills and new ways of thinking.",
+        "Jazz improvisation offers a particularly compelling setting for practising these capabilities under conditions of uncertainty.",
+    ],
     // Independent examples at other schools – NOT partners, NOT evidence for CuePoint.
     schools: {
         label: "Precedents",
@@ -180,33 +182,36 @@ export const whyItWorks = {
             },
         ],
     },
-    research: {
+    studies: {
         label: "Selected research",
-        // TODO: add the links (url) to each study.
         items: [
             {
                 title: "Outcomes of Art-Based Leadership Development",
+                authors: "Sandberg",
                 year: "2024",
                 text: "A systematic review of 31 empirical studies. Promising results, with a call for more robust long-term research.",
-                url: "",
+                url: "https://www.mdpi.com/2076-328X/14/8/714",
             },
             {
                 title: "Understanding Arts-Based Methods in Managerial Development",
+                authors: "Taylor & Ladkin",
                 year: "2009",
                 text: "The theoretical foundations of arts-based leadership development.",
-                url: "",
+                url: "https://doi.org/10.5465/amle.2009.37012179",
             },
             {
                 title: "The Impact of Arts-Based Leadership Development on Leader Mind-Set",
+                authors: "Garavan et al.",
                 year: "2015",
                 text: "A field experiment on arts-based leadership training.",
-                url: "",
+                url: "https://napier-repository.worktribe.com/output/173203/the-impact-of-arts-based-leadership-development-on-leader-mind-set-a-field-experiment",
             },
             {
                 title: "Pedagogical Learnings for Management Education",
-                year: "",
-                text: "An empirical study of a management education programme called Management Jazz.",
-                url: "",
+                authors: "Kerr & Lloyd",
+                year: "2008",
+                text: "A three-year study of Management Jazz, an arts-based management development programme.",
+                url: "https://ideas.repec.org/a/cup/jomorg/v14y2008i05p486-503_00.html",
             },
         ],
     },
