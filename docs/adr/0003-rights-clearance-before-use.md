@@ -37,7 +37,7 @@ Rights questions are cheap to settle at intake and expensive after publication.
    a non-exclusive, worldwide licence for the stated usage scope and confirms
    the contributor's authority to do so.
 4. **Rights register.** Cleared assets are listed in
-   `docs/rights/register.csv`, which maps each published asset to its
+   `register.csv` in the private rights store (ADR-0006), which maps each published asset to its
    submission, rights holder, licence, attribution and consent reference.
 5. **Personal data stays out of Git.** Signed releases, consent forms and
    contracts are stored in a separate, private rights store outside the shared intake (see ADR-0006; access

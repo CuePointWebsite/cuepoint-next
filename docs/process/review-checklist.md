@@ -14,5 +14,5 @@ Copy into the pull request description. All boxes must be ticked for `cleared`.
 - [ ] AI-generated: tool, date, terms recorded.
 - [ ] No personal data (forms, contracts, addresses) in the repository.
 - [ ] Web file follows `docs/media.md` and ADR-0005; original kept.
-- [ ] Row added to `docs/rights/register.csv`.
+- [ ] Row added to `register.csv` in the private rights store.
 - [ ] Image `alt` text / transcript provided where applicable.

@@ -3,7 +3,7 @@
 ```
 Contributor            Maintainer                         Repository
 -----------            ----------                         ----------
-01_drop-here/  ──►  02_in-review/  ──► rights review ──►  public/media/ + content/site.ts + register.csv
+01_drop-here/  ──►  02_in-review/  ──► rights review ──►  public/media/ + content/site.ts
 (new folder)            │                  │
                         │                  ├─ cleared ──► 03_accepted/
                         └─ questions ◄─────┴─ unclear ──► 04_on-hold-or-rejected/
@@ -27,7 +27,7 @@ Contributor            Maintainer                         Repository
 2. Run the review checklist (`review-checklist.md`).
 3. Outcome:
    - **cleared:** prepare web files (`public/media/...` or text in `content/site.ts`), add rows to
-     `docs/rights/register.csv`, open a pull request, move the folder to
+     `register.csv` in the private rights store, open a pull request, move the folder to
      `03_accepted/`.
    - **unclear:** set `needs-clarification`, ask the contributor, move to
      `04_on-hold-or-rejected/`.

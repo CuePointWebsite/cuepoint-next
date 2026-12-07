@@ -34,5 +34,5 @@
 
 ## Register
 
-Every cleared media file in `public/media/` has one row in `register.csv`. See
+Every cleared media file in `public/media/` has one row in `register.csv` (in the private rights store, ADR-0006). See
 `docs/process/review-checklist.md`.

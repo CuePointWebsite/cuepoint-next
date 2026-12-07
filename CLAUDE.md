@@ -30,7 +30,7 @@ change anything. Talk to the team in **simple, short words**.
    `partners`, `contact`. Renaming one breaks the nav.
 
 8. **No media or text from authors without rights clearance** (`docs/rights/`,
-   ADR-0003). Check the register and the PR template. Never commit consent
+   ADR-0003). Check the register (private rights store) and the PR template. Never commit consent
    forms, contracts or original large media.
 9. Be respectful: follow `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`.
 

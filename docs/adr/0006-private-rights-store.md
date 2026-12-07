@@ -22,7 +22,7 @@ problem (GDPR).
 - It is created from `intake-template-private/` by `tools/create-intake-folder.sh`.
 - Access is granted per maintainer by sharing that folder with that person only.
 - Documents are referenced by ID (`R-YYYY-NNN`) in `submission.yml` and
-  `docs/rights/register.csv`; the Git repository never contains them.
+  `register.csv` (kept in this private store); the Git repository never contains them.
 
 ## Alternatives considered
 

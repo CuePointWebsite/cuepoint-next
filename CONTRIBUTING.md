@@ -1,7 +1,7 @@
 # Contributing
 
 Please read [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`CLAUDE.md`](CLAUDE.md)
-first. The repository is private; the rules apply to members and to Claude Code.
+first. The repository is public; the rules apply to members and to Claude Code.
 
 ## The short version
 

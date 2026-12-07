@@ -8,7 +8,7 @@
 
 The repository is a Next.js static site (see ADR-0010). It already has a
 convention: all text in `content/site.ts`, images and videos in
-`public/media/`. We add documentation, a rights register and a blueprint of the
+`public/media/`. We add documentation and a blueprint of the
 shared intake folder (ADR-0002) without disturbing the site code.
 
 ## Decision
@@ -20,7 +20,7 @@ app/  components/          site code
 docs/
   adr/                     architecture decision records (English)
   process/                 intake workflow, review checklist
-  rights/                  contributor agreement, licensing policy, register.csv
+  rights/                  contributor agreement, licensing policy
   media.md deploy.md testing.md   existing how-to guides
 intake-template/           blueprint of the shared iCloud intake folder
 intake-template-private/   blueprint of the private rights store (ADR-0006)
@@ -43,5 +43,5 @@ tools/                     helper scripts
 
 - **Positive:** Existing workflow (`content/site.ts`, `docs/media.md`) is
   unchanged; new material has an obvious home.
-- **Negative:** Rights information lives in `docs/rights/register.csv`, not next
+- **Negative:** The rights register lives in the private rights store (ADR-0006), not next
   to each file; the register must be kept in step with `public/media/`.
