@@ -6,7 +6,8 @@ change anything. Talk to the team in **simple, short words**.
 ## The setup
 
 - Next.js App Router, TypeScript, **static export** (`output: "export"`).
-  `npm run build` writes the whole site to `out/`. Strato serves those files.
+  `npm run build` writes the whole site to `out/`. Netlify serves those files
+  (`netlify.toml`). Domain and e-mail are at Strato – never touch MX records.
 - There is **no server**. Do not add API routes, server actions, middleware,
   `next/image` optimisation, cookies or anything that needs Node at runtime.
 - One page (`app/page.tsx`). Navigation scrolls to section `id`s.
@@ -16,8 +17,7 @@ change anything. Talk to the team in **simple, short words**.
 
 1. **Never push to `main`.** Branch → commit → pull request → human review.
    Never merge your own PR.
-2. **Never commit secrets** (Strato password, tokens, `.env`). Deploy
-   credentials live only in GitHub → Settings → Secrets.
+2. **Never commit secrets** (passwords, tokens, `.env`).
 3. **No new dependencies** unless the team agrees in a PR. Today we only have
    `next`, `react`, `react-dom` and TypeScript types.
 4. **Text goes in `content/site.ts`**, not in components.

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 
 // The site is exported as plain HTML/CSS/JS files ("static export"),
-// because Strato web hosting serves files only and has no Node.js server.
+// so it can be hosted anywhere as plain files (we use Netlify).
 const nextConfig: NextConfig = {
     output: "export",
     trailingSlash: true,
