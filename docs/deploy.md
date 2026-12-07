@@ -1,42 +1,33 @@
-# Publishing to Strato
+# Publishing (Netlify)
+
+The site is hosted on **Netlify** (free plan). The domain **cue-point.se** and
+the e-mail stay at **Strato**.
 
 ## How it works
 
-1. A pull request is merged into `main`.
-2. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build`.
-3. It uploads the `out/` folder to Strato over **SFTP**.
+- Push / merge to `main` → Netlify builds and the live site updates.
+- Every pull request gets its own **preview link** (Netlify posts it in the PR).
+- Settings are in `netlify.toml` (build command `npm run build`, folder `out`).
 
-Until the secrets below are set, the workflow only builds (no upload) and
-stays green.
+## One-time setup
 
-## One-time setup (a person with Strato access)
+1. Go to netlify.com → **Sign up** → **with GitHub**.
+2. **Add new site → Import an existing project → GitHub**.
+3. Allow Netlify to see the `CuePointWebsite` organisation and pick
+   `cuepoint-next`.
+4. Netlify reads `netlify.toml`. Just click **Deploy**.
+5. You get an address like `something.netlify.app`. That is the test site.
+   (Site configuration → Change site name, e.g. `cuepoint`.)
 
-1. In Strato: **Hosting → SFTP/SSH access** – note host, user and password.
-   Best: make a **test subdomain** first, e.g. `neu.cue-point.se`, pointing
-   to its own folder (e.g. `/cuepoint-next`).
-2. In GitHub: repo → **Settings → Secrets and variables → Actions →
-   New repository secret**. Add:
+## Going live on cue-point.se (later, when the team approves)
 
-   | Name | Example |
-   |---|---|
-   | `STRATO_SFTP_HOST` | `ssh.strato.de` |
-   | `STRATO_SFTP_USER` | your SFTP user |
-   | `STRATO_SFTP_PASSWORD` | your SFTP password |
-   | `STRATO_REMOTE_DIR` | `/cuepoint-next` (the folder of the domain) |
+1. Netlify: **Domain management → Add a domain** → `cue-point.se`
+   (and `www.cue-point.se`). Netlify shows which DNS records to set.
+2. Strato: **Domänadministration → cue-point.se → DNS** – change only the
+   **A record** (for `cue-point.se`) and the **CNAME** for `www`, as Netlify
+   says. **Do not touch MX records** – they are the e-mail.
+3. Netlify sets up https by itself.
 
-   **Never** write these into a file in the repo.
-3. Merge to `main` (or run the workflow by hand: Actions → Deploy → Run
-   workflow). Check the subdomain.
-
-## Going live on cue-point.se
-
-When the team approves the test site: point `www.cue-point.se` (and
-`cue-point.se`) to the Strato folder. That is a DNS change where the domain is
-managed. Framer can then be switched off.
-
-## Notes
-
-- `public/.htaccess` forces https and sets caching. Strato uses Apache, so it
-  works there.
-- The upload mirrors `out/`: files that no longer exist are deleted on the
-  server. Do not put other files in that folder.
+**Going back to Framer:** set the A/CNAME records back to Framer's values
+(write them down before step 2). Takes minutes up to a few hours.
+Keep the Framer subscription until the new site has run fine for a while.

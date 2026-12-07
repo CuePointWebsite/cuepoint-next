@@ -4,7 +4,8 @@ The website **cue-point.se**, rebuilt as code. One page, in English.
 
 - Built with **Next.js** (React + TypeScript). The build creates plain HTML,
   CSS and JS files in `out/`.
-- Hosted on **Strato** (plain web space, no Node server needed).
+- Hosted on **Netlify** (free). Domain and e-mail stay at Strato.
+  Every pull request gets its own preview link.
 - The old Framer site stays live until this one is approved.
 
 ## Change a text (most common task)
@@ -38,8 +39,8 @@ components/
 public/
   media/img/             images (webp, several sizes)
   media/video/           videos (mp4)
-  .htaccess              Strato settings (https, caching)
 docs/                    media, deploy, testing
+netlify.toml             Netlify build settings
 ```
 
 Every section has a `.tsx` file (structure) and a `.module.css` file (look).
@@ -74,12 +75,13 @@ npm run preview
 ## Workflow
 
 1. Never work on `main`. Make a branch (`content/…`, `fix/…`, `feature/…`).
-2. Open a pull request. GitHub builds the site automatically (check ✓).
-3. A person reviews and merges. Merging to `main` publishes to Strato.
+2. Open a pull request. GitHub checks the build (✓) and Netlify posts a
+   **preview link** – click it to see the change.
+3. A person reviews and merges. Merging to `main` updates the live site.
 
 ## More docs
 
 - [`CLAUDE.md`](CLAUDE.md): rules for Claude Code (and for us).
 - [`docs/media.md`](docs/media.md): add or change images and videos.
-- [`docs/deploy.md`](docs/deploy.md): Strato setup and publishing.
+- [`docs/deploy.md`](docs/deploy.md): Netlify setup and going live.
 - [`docs/testing.md`](docs/testing.md): what to check before merging.

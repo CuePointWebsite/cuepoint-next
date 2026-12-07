@@ -2,7 +2,7 @@
   "name": "cuepoint-next",
   "version": "0.1.0",
   "private": true,
-  "description": "cue-point.se built with Next.js (static export, hosted on Strato)",
+  "description": "cue-point.se built with Next.js (static export, hosted on Netlify)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

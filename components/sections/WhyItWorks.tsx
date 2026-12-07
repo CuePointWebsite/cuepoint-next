@@ -47,24 +47,42 @@ export function WhyItWorks() {
                 </div>
             </div>
 
-            {/* New: similar approaches at business schools (examples, not partners) */}
+            {/* Precedents at other business schools – independent examples, not partners */}
             <div className={styles.block}>
-                <Eyebrow tone="yellow">{w.schools.label}</Eyebrow>
-                <ul className={styles.schools}>
-                    {w.schools.items.map((s) => (
+                <div className={styles.schoolsHead}>
+                    <Eyebrow tone="yellow">{w.schools.label}</Eyebrow>
+                    <Heading as="h3" size="sub">
+                        {w.schools.title}
+                    </Heading>
+                    <p className={styles.schoolsIntro}>{w.schools.intro}</p>
+                </div>
+                <ol className={styles.schools}>
+                    {w.schools.items.map((s, i) => (
                         <li key={s.school} className={styles.school}>
+                            <span className={styles.schoolNo} aria-hidden="true">
+                                {String(i + 1).padStart(2, "0")}
+                            </span>
                             <p className={styles.schoolName}>{s.school}</p>
-                            <p className={styles.schoolTitle}>{s.title}</p>
-                            {s.url && (
-                                <a href={s.url} target="_blank" rel="noopener noreferrer" className={styles.explore}>
-                                    {w.schools.linkLabel}
-                                    <span aria-hidden="true"> →</span>
-                                    <span className="visually-hidden">: {s.title}, {s.school} (opens in a new tab)</span>
-                                </a>
-                            )}
+                            <div className={styles.schoolBody}>
+                                <p className={styles.schoolTitle}>
+                                    {s.url ? (
+                                        <a href={s.url} target="_blank" rel="noopener noreferrer">
+                                            {s.title}
+                                            {"\u00a0"}
+                                            <span className={styles.arrow} aria-hidden="true">
+                                                ↗
+                                            </span>
+                                            <span className="visually-hidden"> ({s.school}, opens in a new tab)</span>
+                                        </a>
+                                    ) : (
+                                        s.title
+                                    )}
+                                </p>
+                                <p className={styles.schoolText}>{s.text}</p>
+                            </div>
                         </li>
                     ))}
-                </ul>
+                </ol>
                 <p className={styles.note}>{w.schools.note}</p>
             </div>
 

@@ -14,7 +14,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# secrets – never commit these (Strato login lives in GitHub Secrets)
+# secrets – never commit these
 .env
 .env.*
 !.env.example
