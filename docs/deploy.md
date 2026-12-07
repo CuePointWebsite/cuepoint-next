@@ -11,6 +11,9 @@ the e-mail stay at **Strato**.
 
 ## One-time setup
 
+> The repository must be **public**: Netlify's free plan does not build
+> private repositories owned by an organisation. There are no secrets in it.
+
 1. Go to netlify.com → **Sign up** → **with GitHub**.
 2. **Add new site → Import an existing project → GitHub**.
 3. Allow Netlify to see the `CuePointWebsite` organisation and pick
