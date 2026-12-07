@@ -26,7 +26,7 @@ change anything. Talk to the team in **simple, short words**.
 6. Business schools in "Why it works" are **examples**. Never call them
    partners or proof that CuePoint works.
 7. Section `id`s are used by links: `start`, `about`, `why-now`, `team`,
-   `why-it-works`, `difference`, `spotlights` (Topics), `berlin-science-week`,
+   `why-it-works`, `research`, `difference`, `spotlights` (Topics), `berlin-science-week`,
    `partners`, `contact`. Renaming one breaks the nav.
 
 ## Code rules
