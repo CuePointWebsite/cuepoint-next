@@ -1,0 +1,37 @@
+/* heading on the left, text on the right (desktop); stacked on smaller screens */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+}
+.body {
+    display: grid;
+    gap: 20px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-75);
+}
+.bodyLarge {
+    font-size: 19px;
+    line-height: 1.55;
+}
+.about {
+    padding-top: 84px;
+}
+.onPurple h2 {
+    color: var(--cream);
+}
+.onPurple .body {
+    color: rgba(251, 247, 241, 0.88);
+}
+@media (max-width: 1199.98px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+@media (max-width: 809.98px) {
+    .about {
+        padding-top: 56px;
+    }
+}

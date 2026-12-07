@@ -1,0 +1,34 @@
+.section {
+    padding-bottom: 110px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 454px;
+    align-items: start;
+    gap: 40px;
+}
+.video {
+    margin-top: 30px;
+    border-radius: var(--radius-card);
+}
+@media (max-width: 1199.98px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .video {
+        justify-self: center;
+        width: 454px;
+        max-width: 100%;
+        margin-top: 97px;
+    }
+}
+@media (max-width: 809.98px) {
+    .section {
+        padding-bottom: 56px;
+    }
+    .video {
+        width: 100%;
+        margin-top: 37px;
+    }
+}

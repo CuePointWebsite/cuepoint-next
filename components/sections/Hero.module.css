@@ -1,0 +1,87 @@
+.hero {
+    position: relative;
+    background: var(--cream);
+    border-radius: 0 0 var(--radius-section) var(--radius-section);
+}
+.inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 589px);
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    min-height: 680px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+.text h1 {
+    white-space: nowrap;
+}
+.lead {
+    margin-top: 23px;
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-78);
+    display: grid;
+    gap: 12px;
+}
+.buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+}
+.buttons a {
+    min-width: 223px;
+}
+.image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 589 / 440;
+    object-fit: cover;
+    border-radius: var(--radius-small);
+}
+
+@media (max-width: 1199.98px) {
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+        gap: 53px;
+        min-height: 0;
+        padding-top: 129px;
+        padding-bottom: 80px;
+    }
+    .image {
+        justify-self: center;
+        max-width: 589px;
+    }
+}
+
+@media (max-width: 809.98px) {
+    .inner {
+        gap: 17px;
+        padding-top: 87px;
+        padding-bottom: 24px;
+    }
+    .text {
+        padding-inline: 6px;
+    }
+    .text h1 {
+        white-space: normal;
+    }
+    .lead {
+        margin-top: 28px;
+    }
+    .buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 32px;
+    }
+    /* on phones "Explore our workshops" comes first, as on the Framer site */
+    .secondary {
+        order: -1;
+    }
+    .image {
+        max-width: none;
+        aspect-ratio: 342 / 280;
+    }
+}

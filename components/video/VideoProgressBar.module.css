@@ -1,0 +1,21 @@
+.strip {
+    position: relative;
+    width: 100%;
+    touch-action: none;
+}
+.track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.playhead {
+    position: absolute;
+    top: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.strip:focus-visible {
+    outline-offset: 6px;
+}

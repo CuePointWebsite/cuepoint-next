@@ -1,0 +1,38 @@
+.heading {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--black);
+}
+.line {
+    display: block;
+}
+.hero {
+    font-size: 72px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--peach);
+}
+.section {
+    font-size: 48px;
+    line-height: 1.12;
+}
+.sectionTight {
+    font-size: 48px;
+    line-height: 1.15;
+}
+.sub {
+    font-size: 36px;
+    line-height: 1.15;
+}
+@media (max-width: 809.98px) {
+    .hero {
+        font-size: 40px;
+    }
+    .section,
+    .sectionTight {
+        font-size: 32px;
+    }
+    .sub {
+        font-size: 26px;
+    }
+}
