@@ -8,7 +8,7 @@ import styles from "./WhyItWorks.module.css"
 export function WhyItWorks() {
     return (
         <Section id="why-it-works" tone="purpleSoft" spacing="large" labelledBy="why-title" className={styles.section}>
-            <Eyebrow tone="peach">{w.label}</Eyebrow>
+            <Eyebrow>{w.label}</Eyebrow>
             <Heading id="why-title">{w.title}</Heading>
 
             <div className={styles.grid}>

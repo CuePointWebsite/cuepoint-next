@@ -5,7 +5,7 @@ type Tone = "terracotta" | "peach" | "yellow"
 /** Small uppercase label shown above a section heading, e.g. "THE TEAM". */
 export function Eyebrow({
     children,
-    tone = "terracotta",
+    tone = "peach",
     bold = false,
 }: {
     children: React.ReactNode

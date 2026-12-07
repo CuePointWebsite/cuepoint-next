@@ -219,7 +219,7 @@ export const research = {
 
 export const difference = {
     label: "What makes CuePoint different",
-    title: "A training ground, not a lecture.",
+    title: "Leadership, rehearsed.",
     text: "CuePoint offers a training environment for leadership and collaboration — not just a musical experience, or a talk about what business can learn from jazz.",
     items: [
         {
@@ -249,37 +249,31 @@ export const topics = {
     title: "Topics",
     items: [
         {
-            number: "01",
             title: "Leading Through Uncertainty",
             text: "Develop the ability to respond effectively when conditions change and established plans no longer work.",
             color: "peach",
         },
         {
-            number: "02",
             title: "Leadership Agility",
             text: "Expand your leadership repertoire. Recognise when to take initiative, support others or step back.",
             color: "purple",
         },
         {
-            number: "03",
             title: "Executive Presence",
             text: "Communicate with clarity, confidence and impact, even in unfamiliar situations.",
             color: "yellow",
         },
         {
-            number: "04",
             title: "Collective Performance",
             text: "Turn individual expertise into shared performance through active listening, coordination and collaboration.",
             color: "lavender",
         },
         {
-            number: "05",
             title: "Psychological Safety",
             text: "Practise the behaviours that encourage people to contribute, take interpersonal risks and build on each other's ideas.",
             color: "terracotta",
         },
         {
-            number: "06",
             title: "Collective Intelligence",
             text: "Unlock the ability of a team to create something that no individual could accomplish alone.",
             color: "salmon",
