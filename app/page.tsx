@@ -7,6 +7,7 @@ import { Contact } from "@/components/sections/Contact"
 import { Difference } from "@/components/sections/Difference"
 import { Hero } from "@/components/sections/Hero"
 import { HumanSkills } from "@/components/sections/HumanSkills"
+import { Research } from "@/components/sections/Research"
 import { Partners } from "@/components/sections/Partners"
 import { ScienceWeek } from "@/components/sections/ScienceWeek"
 import { Team } from "@/components/sections/Team"
@@ -42,6 +43,7 @@ export default function Home() {
                 <HumanSkills />
                 <Team />
                 <WhyItWorks />
+                <Research />
                 <Difference />
                 <Topics />
                 <ScienceWeek />

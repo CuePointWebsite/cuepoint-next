@@ -40,6 +40,9 @@
 .purple {
     background: var(--purple);
 }
+.lavender {
+    background: var(--lavender);
+}
 @media (max-width: 809.98px) {
     .regular,
     .large {

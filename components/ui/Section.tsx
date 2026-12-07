@@ -9,6 +9,7 @@ export type SectionTone =
     | "purpleSoft"
     | "peach"
     | "purple"
+    | "lavender"
 
 /**
  * A full-width page section with rounded corners.
