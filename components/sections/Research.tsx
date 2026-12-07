@@ -23,7 +23,7 @@ export function Research() {
         <Section id="research" tone="lavender" spacing="large" labelledBy="research-title" className={styles.section}>
             <div className={styles.top}>
                 <div>
-                    <Eyebrow tone="terracotta">{r.label}</Eyebrow>
+                    <Eyebrow>{r.label}</Eyebrow>
                     <Heading id="research-title">{r.title}</Heading>
                 </div>
                 <div className={styles.topText}>
@@ -36,7 +36,7 @@ export function Research() {
             {/* Independent examples at other schools – not partners, not evidence */}
             <div className={styles.block}>
                 <div className={styles.blockHead}>
-                    <Eyebrow tone="terracotta">{r.schools.label}</Eyebrow>
+                    <Eyebrow>{r.schools.label}</Eyebrow>
                     <Heading as="h3" size="sub">
                         {r.schools.title}
                     </Heading>
@@ -62,7 +62,7 @@ export function Research() {
             </div>
 
             <div className={styles.block}>
-                <Eyebrow tone="terracotta">{r.studies.label}</Eyebrow>
+                <Eyebrow>{r.studies.label}</Eyebrow>
                 <ul className={styles.research}>
                     {r.studies.items.map((st) => (
                         <li key={st.title} className={styles.study}>

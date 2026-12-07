@@ -13,7 +13,7 @@ export function Topics() {
             </Heading>
             <div className={styles.grid}>
                 {topics.items.map((t) => (
-                    <TopicAccordion key={t.title} number={t.number} title={t.title} text={t.text} color={t.color} />
+                    <TopicAccordion key={t.title} title={t.title} text={t.text} color={t.color} />
                 ))}
             </div>
         </Section>

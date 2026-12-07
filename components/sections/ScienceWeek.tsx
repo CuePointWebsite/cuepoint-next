@@ -8,7 +8,7 @@ import styles from "./ScienceWeek.module.css"
 export function ScienceWeek() {
     return (
         <Section id="berlin-science-week" tone="yellowSoft" spacing="large" labelledBy="bsw-title">
-            <Eyebrow tone="peach">{scienceWeek.label}</Eyebrow>
+            <Eyebrow>{scienceWeek.label}</Eyebrow>
             <Heading id="bsw-title" className={styles.title}>
                 {scienceWeek.title}
             </Heading>

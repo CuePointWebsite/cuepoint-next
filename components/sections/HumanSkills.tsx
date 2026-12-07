@@ -10,7 +10,7 @@ export function HumanSkills() {
         <Section id="why-now" tone="purple" spacing="large" labelledBy="why-now-title" className={styles.onPurple}>
             <div className={styles.grid}>
                 <div>
-                    <Eyebrow tone="yellow">{humanSkills.label}</Eyebrow>
+                    <Eyebrow>{humanSkills.label}</Eyebrow>
                     <Heading id="why-now-title">{humanSkills.title}</Heading>
                 </div>
                 <div className={`${styles.body} ${styles.bodyLarge}`}>
