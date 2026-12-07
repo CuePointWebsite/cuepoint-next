@@ -17,7 +17,12 @@ change anything. Talk to the team in **simple, short words**.
 
 1. **Never push to `main`.** Branch → commit → pull request → human review.
    Never merge your own PR.
-2. **Never commit secrets** (passwords, tokens, `.env`).
+2. **The repository is public.** Anyone can read the code and the full
+   history, and anyone can open a pull request from a fork; only members can
+   merge. So **never commit** secrets (passwords, tokens, `.env`), consent
+   forms, contracts or other personal data – not even temporarily, because
+   the history stays visible. (It must stay public: Netlify's free plan does
+   not deploy private repositories owned by an organisation.)
 3. **No new dependencies** unless the team agrees in a PR. Today we only have
    `next`, `react`, `react-dom` and TypeScript types.
 4. **Text goes in `content/site.ts`**, not in components.

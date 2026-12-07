@@ -8,6 +8,10 @@ The website **cue-point.se**, rebuilt as code. One page, in English.
   Every pull request gets its own preview link.
 - The old Framer site stays live until this one is approved.
 
+> **This repository is public.** Everyone can read the code and its history.
+> Never commit passwords, tokens, consent forms, contracts or other personal
+> data. Only members of CuePointWebsite can merge changes.
+
 ## Change a text (most common task)
 
 All texts, links, images and videos are in **one file**:
