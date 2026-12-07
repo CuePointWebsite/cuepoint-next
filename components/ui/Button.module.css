@@ -1,0 +1,40 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 202px;
+    height: 50px;
+    padding: 0 28px;
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: transform var(--t-hover) var(--ease-spring);
+}
+.button:hover {
+    transform: scale(var(--hover-scale));
+}
+.purple {
+    background: var(--purple);
+    color: var(--cream);
+}
+.peach {
+    background: var(--peach);
+    color: var(--ink);
+}
+/* header CTA: bigger text */
+.header {
+    min-width: 0;
+    height: 51px;
+    padding: 0 24px;
+    font-size: 19px;
+}
+@media (max-width: 1199.98px) {
+    .header {
+        height: 38px;
+        padding: 0 18px;
+        font-size: 14px;
+    }
+}

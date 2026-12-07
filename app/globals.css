@@ -1,0 +1,174 @@
+/*
+ * Design tokens for cue-point.se – measured from the Framer site.
+ * Breakpoints (used in every *.module.css):
+ *   mobile   < 810px
+ *   tablet   810px – 1199px
+ *   desktop  ≥ 1200px
+ */
+:root {
+    /* brand colours */
+    --purple: #6b5ca1;
+    --purple-soft: #877ab1; /* "Why it works" section */
+    --purple-topic: #867ab0;
+    --peach: #e8a688;
+    --salmon: #f6a389; /* "Team" section */
+    --yellow: #ffe2b6;
+    --yellow-soft: #fee4bb; /* "Berlin Science Week" section */
+    --terracotta: #c46c44;
+    --lavender: #dcd5e0;
+    --cream: #fbf7f1;
+    --cream-2: #faf7f1;
+    --ink: #1a1220;
+    --ink-80: rgba(26, 18, 32, 0.8);
+    --ink-78: rgba(26, 18, 32, 0.78);
+    --ink-75: rgba(26, 18, 32, 0.75);
+    --ink-72: rgba(26, 18, 32, 0.72);
+    --ink-65: rgba(26, 18, 32, 0.65);
+    --grey: #6a6a6e;
+    --black: #000;
+
+    /* fonts (set in app/layout.tsx) */
+    --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
+    --font-serif: var(--font-playfair), "Playfair Display", "Times New Roman", serif;
+    --font-logo: var(--font-caslon), "Libre Caslon Text", "Times New Roman", serif;
+
+    /* layout */
+    --page-max: 1440px;
+    --gutter: 64px;
+    --radius-section: 24px;
+    --radius-card: 24px;
+    --radius-small: 14px;
+    --header-h: 108px;
+
+    /* motion: hover = 10% bigger, slightly springy (as on the Framer site) */
+    --hover-scale: 1.1;
+    --ease-spring: cubic-bezier(0.25, 1.15, 0.5, 1);
+    --t-hover: 220ms;
+}
+
+@media (max-width: 1199.98px) {
+    :root {
+        --header-h: 77px;
+    }
+}
+
+@media (max-width: 809.98px) {
+    :root {
+        --gutter: 24px;
+        --header-h: 61px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* anchor links land just below the fixed header */
+    scroll-padding-top: calc(var(--header-h) - 11px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* the page container: 1440px wide design, 64px side padding */
+.container {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    padding: 12px 20px;
+    border-radius: 100px;
+    background: var(--purple);
+    color: var(--cream);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

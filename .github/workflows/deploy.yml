@@ -1,0 +1,66 @@
+# Builds the site on every pull request and push to main.
+# On main it also uploads out/ to Strato via SFTP – but only once the
+# secrets are set (see docs/deploy.md). Without them it just builds.
+name: Build and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.STRATO_SFTP_HOST }}
+      USER: ${{ secrets.STRATO_SFTP_USER }}
+      PASS: ${{ secrets.STRATO_SFTP_PASSWORD }}
+      DIR: ${{ secrets.STRATO_REMOTE_DIR }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ] || [ -z "$DIR" ]; then
+            echo "Strato secrets not set yet – skipping upload (see docs/deploy.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: site
+          path: out
+      - name: Upload to Strato (SFTP)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose=1 --parallel=4 out/ \"$DIR\";
+            quit"

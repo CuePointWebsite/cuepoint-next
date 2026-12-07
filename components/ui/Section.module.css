@@ -1,0 +1,48 @@
+.section {
+    position: relative;
+}
+.rounded {
+    border-radius: var(--radius-section);
+}
+.roundedBottom {
+    border-radius: 0 0 var(--radius-section) var(--radius-section);
+}
+.regular {
+    padding-block: 80px;
+}
+.large {
+    padding-block: 96px;
+}
+.none {
+    padding-block: 0;
+}
+.cream {
+    background: var(--cream);
+}
+.cream2 {
+    background: var(--cream-2);
+}
+.yellow {
+    background: var(--yellow);
+}
+.yellowSoft {
+    background: var(--yellow-soft);
+}
+.salmon {
+    background: var(--salmon);
+}
+.purpleSoft {
+    background: var(--purple-soft);
+}
+.peach {
+    background: var(--peach);
+}
+.purple {
+    background: var(--purple);
+}
+@media (max-width: 809.98px) {
+    .regular,
+    .large {
+        padding-block: 56px;
+    }
+}
