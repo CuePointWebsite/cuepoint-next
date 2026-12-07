@@ -15,6 +15,7 @@ change of course is a new ADR that supersedes the old one.
 | [0008](0008-originals-archived-in-icloud-interim.md) | Originals in the iCloud intake as interim archive | Accepted (interim) |
 | [0009](0009-public-repository-and-team-collaboration.md) | Public repository, private rights records, PR collaboration | Accepted |
 | [0010](0010-static-nextjs-export-on-netlify.md) | Static Next.js export on Netlify | Accepted (retroactive) |
+| [0012](0012-quest-intro-as-soft-gate.md) | Short "quest" intro as a soft gate in front of the site | Proposed |
 
 ## Open points (future ADRs)
 - Video hosting beyond YouTube
