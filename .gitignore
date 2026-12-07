@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# secrets – never commit these (Strato login lives in GitHub Secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs
+npm-debug.log*
+
+# design source files are too large for Git – keep them in shared storage
+*.psd
+*.ai
+
+# Claude Code local settings
+.claude/settings.local.json
