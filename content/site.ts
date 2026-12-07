@@ -329,3 +329,25 @@ export const contact = {
         alt: "Jana-Verena Gerhart speaking during a CuePoint workshop",
     },
 }
+
+/** The entry screen: "Access" opens the site, "Experience" starts the short quest (ADR-0012). */
+export const quest = {
+    label: "Welcome",
+    title: "How would you like to enter?",
+    text: "Open the site right away, or take thirty seconds to try what we do: listen, then follow.",
+    access: "Access",
+    experience: "Experience",
+    experienceHint: "A short listening game, with sound",
+    skip: "Skip and open the site",
+    replay: "Listen again",
+    tryLink: "Try the experience",
+    questTitle: "Listen. Then follow.",
+    questText: "Four spots on the stage, four tones. Listen to the short phrase, then repeat it in the same order.",
+    listening: "Listening…",
+    yourTurn: "Your turn. Repeat the phrase.",
+    again: "Not quite. Listen once more.",
+    solved: "In tune. Welcome.",
+    open: "Open the site",
+    soundHint: "No sound? Watch the figure: it jumps to each spot.",
+    positionLabel: "Stage spot",
+}

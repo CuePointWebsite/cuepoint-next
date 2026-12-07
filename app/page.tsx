@@ -1,6 +1,7 @@
 import { site } from "@/content/site"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
+import { Quest, TryExperienceLink } from "@/components/quest/Quest"
 import { About } from "@/components/sections/About"
 import { Action } from "@/components/sections/Action"
 import { Contact } from "@/components/sections/Contact"
@@ -35,6 +36,7 @@ export default function Home() {
             <a href="#main" className="skip-link">
                 Skip to content
             </a>
+            <Quest />
             <Header />
             <main id="main">
                 <Hero />
@@ -51,6 +53,9 @@ export default function Home() {
                 <Contact />
             </main>
             <Footer />
+            <div style={{ textAlign: "center", padding: "0 0 24px" }}>
+                <TryExperienceLink />
+            </div>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         </>
     )
