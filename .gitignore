@@ -30,3 +30,12 @@ npm-debug.log*
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# originals / large media are not versioned (ADR-0005)
+*.mov
+*.wav
+*.aif
+*.aiff
+*.psd
+*.raw
+media-originals/
