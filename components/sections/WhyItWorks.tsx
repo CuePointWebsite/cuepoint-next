@@ -2,6 +2,7 @@ import { whyItWorks as w } from "@/content/site"
 import { Eyebrow } from "@/components/ui/Eyebrow"
 import { Heading } from "@/components/ui/Heading"
 import { Section } from "@/components/ui/Section"
+import { WhyTitle } from "./WhyTitle"
 import { VideoCard } from "@/components/video/VideoCard"
 import styles from "./WhyItWorks.module.css"
 
@@ -9,7 +10,9 @@ export function WhyItWorks() {
     return (
         <Section id="why-it-works" tone="purpleSoft" spacing="large" labelledBy="why-title" className={styles.section}>
             <Eyebrow>{w.label}</Eyebrow>
-            <Heading id="why-title">{w.title}</Heading>
+            <Heading id="why-title">
+                <WhyTitle from={w.titleFrom} to={w.title} />
+            </Heading>
 
             <div className={styles.grid}>
                 <div className={styles.intro}>
