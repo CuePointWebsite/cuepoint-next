@@ -30,6 +30,7 @@ what we may do with it. It takes about five minutes.
 | `03_accepted` | Cleared; originals kept here. Please do not delete |
 | `04_on-hold-or-rejected` | Waiting for answers, or not usable |
 | `05_ideas` | Anything goes: loose ideas, sketches, links (not publishable as is) |
+| `06_project-docs` | Read-only copy of our rules and decisions. Please read `rights/contributor-agreement.md` and `process/intake-workflow.md` |
 
 Questions: ask a maintainer. Full documentation lives in the project
 repository under `docs/`.

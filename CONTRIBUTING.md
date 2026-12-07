@@ -26,3 +26,8 @@ site. Nothing is published without documented clearance. See:
 
 Secrets (`.env`, tokens), consent forms or contracts, original large media
 (`*.mov`, `*.wav`, `*.psd`, ...). Web files follow [`docs/media.md`](docs/media.md).
+
+## Read-only copy for authors
+After a merge that changes `docs/adr`, `docs/process` or `docs/rights`, run
+`tools/sync-docs-to-intake.sh` to refresh the read-only copy in the shared
+intake folder (`06_project-docs`). Git remains the source of truth.
