@@ -1,0 +1,89 @@
+/* "Why it works?" → "it works." The movements are driven by WhyTitle.tsx; this file holds the shapes. */
+.root {
+    display: inline-block;
+}
+/* Clips on the left only, so "Wh" disappears at the edge of the heading. The other sides are
+   generous: the "y" jumps high above the line and must never be cut off. */
+.mask {
+    display: inline-block;
+    clip-path: inset(-3em -3em -2em 0);
+}
+.track {
+    position: relative; /* offsetLeft of the parts is measured from here */
+    display: inline-block;
+    white-space: pre;
+}
+.lead,
+.space {
+    display: inline;
+}
+.y {
+    position: relative;
+    display: inline-block;
+    /* Turns around the tips of the serifs (x-height); animated in WhyTitle.tsx */
+    transform-origin: 0.254em 0.4615em;
+}
+.walker {
+    position: absolute;
+    top: 0;
+    left: -0.01em;
+    visibility: hidden;
+}
+/* Same size and place as the letter: the outline is 529 x 730 font units, bottom edge 200 below the baseline. */
+.walkerSvg {
+    display: inline-block;
+    width: 0.529em;
+    height: 0.73em;
+    vertical-align: -0.2em;
+    overflow: visible;
+}
+/* Pivots in font units: hip of each leg, root of the tail. */
+.legL,
+.legR,
+.tail {
+    transform-box: view-box;
+}
+.legL {
+    transform-origin: 250px 114px;
+}
+.legR {
+    transform-origin: 308px 114px;
+}
+.tail {
+    transform-origin: 262px 2px;
+}
+[data-play="true"] .yText {
+    visibility: hidden;
+}
+[data-play="true"] .walker {
+    visibility: visible;
+}
+.mark {
+    display: inline-grid;
+}
+.hook,
+.dot {
+    grid-area: 1 / 1;
+    line-height: 1;
+}
+/* Split the "?" into the hook (upper part) and the dot (lower part). */
+.hook {
+    clip-path: inset(0 0 var(--dot-cut, 24%) 0);
+    transform-origin: 45% 76%; /* where the hook bends (HOOK_PIVOT in WhyTitle.tsx) */
+}
+.dot {
+    clip-path: inset(calc(100% - var(--dot-cut, 24%)) 0 0 0);
+}
+
+/* No motion: show the final text right away. */
+@media (prefers-reduced-motion: reduce) {
+    .lead,
+    .y,
+    .space,
+    .hook {
+        display: none;
+    }
+    .dot {
+        transform: translateX(-0.13em);
+    }
+}

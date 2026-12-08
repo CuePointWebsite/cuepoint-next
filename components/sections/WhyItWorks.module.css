@@ -2,6 +2,11 @@
 .section h3 {
     color: var(--ink);
 }
+/* The heading (and the "y" jumping around in it) paints over the label above it. */
+.section h2 {
+    position: relative;
+    z-index: 1;
+}
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

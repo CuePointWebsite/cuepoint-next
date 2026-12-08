@@ -117,7 +117,10 @@ export const team = {
 
 export const whyItWorks = {
     label: "Ask the professor",
-    title: "Why it works.",
+    /** Final heading text (also what screen readers read). */
+    title: "it works.",
+    /** Heading before the animation: the "y" creeps to the "?", takes its hook off, and "Wh" slides away. */
+    titleFrom: "Why it works?",
     intro: {
         title: ["Professor", "Niklas Egels Zandén"],
         text: "on the role of art and music in developing the skills traditional leadership training struggles to reach.",
