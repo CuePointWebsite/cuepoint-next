@@ -2,10 +2,11 @@
 .root {
     display: inline-block;
 }
-/* Clips on the left only, so "Wh" disappears at the edge of the heading. */
+/* Clips on the left only, so "Wh" disappears at the edge of the heading. The other sides are
+   generous: the "y" jumps high above the line and must never be cut off. */
 .mask {
     display: inline-block;
-    clip-path: inset(-0.3em -2em -0.3em 0);
+    clip-path: inset(-3em -3em -2em 0);
 }
 .track {
     position: relative; /* offsetLeft of the parts is measured from here */
