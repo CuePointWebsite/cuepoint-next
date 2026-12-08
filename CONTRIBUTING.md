@@ -14,8 +14,8 @@ first. The repository is public; the rules apply to members and to Claude Code.
 
 ## Text, images, audio, video from authors
 
-Authors drop material in the shared iCloud intake folder, not in this
-repository. A maintainer checks the rights and only then adds web files to the
+Authors hand material to a maintainer, who puts it in the `intake/` folder next
+to this repository (see ADR-0013), not in this repository. A maintainer checks the rights and only then adds web files to the
 site. Nothing is published without documented clearance. See:
 
 - [`docs/process/intake-workflow.md`](docs/process/intake-workflow.md)

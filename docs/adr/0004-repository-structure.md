@@ -22,7 +22,7 @@ docs/
   process/                 intake workflow, review checklist
   rights/                  contributor agreement, licensing policy
   media.md deploy.md testing.md   existing how-to guides
-intake-template/           blueprint of the shared iCloud intake folder
+intake-template/           blueprint of the `intake/` folder next to the repo (ADR-0013)
 intake-template-private/   blueprint of the private rights store (ADR-0006)
 tools/                     helper scripts
 ```

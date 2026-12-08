@@ -1,6 +1,6 @@
 # ADR-0002: Use a shared iCloud folder as intake only; Git is the source of truth
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0013](0013-local-project-folder-replaces-icloud.md)
 - **Date:** 2026-12-07
 - **Deciders:** Project maintainers
 

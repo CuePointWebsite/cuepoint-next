@@ -1,6 +1,6 @@
 # ADR-0008: Keep original media in the iCloud intake as an interim archive
 
-- **Status:** Accepted (interim; revisit when an archive is chosen)
+- **Status:** Superseded by [ADR-0013](0013-local-project-folder-replaces-icloud.md)
 - **Date:** 2026-12-07
 - **Deciders:** Project team (three members)
 - **Relates to:** ADR-0002, ADR-0005
