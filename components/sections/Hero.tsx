@@ -1,5 +1,6 @@
 import { hero } from "@/content/site"
 import { Button } from "@/components/ui/Button"
+import { Metronome } from "@/components/decor/Metronome"
 import { Heading } from "@/components/ui/Heading"
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage"
 import styles from "./Hero.module.css"
@@ -26,6 +27,7 @@ export function Hero() {
                         </Button>
                     </div>
                 </div>
+                <Metronome className={styles.metronome} />
                 <ResponsiveImage
                     className={styles.image}
                     src={hero.image.src}

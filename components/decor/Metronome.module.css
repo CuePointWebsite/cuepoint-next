@@ -1,0 +1,34 @@
+.metronome {
+    /* size and position come from the place where it is used */
+    color: var(--metronome-color, var(--decor-ink));
+    overflow: visible;
+}
+.body {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+.base {
+    fill: currentColor;
+}
+.rod,
+.weight,
+.pivot {
+    fill: currentColor;
+}
+/* the arm swings around the pivot at the bottom. 10 bpm: one swing = 6 s */
+.arm {
+    transform-box: view-box;
+    transform-origin: 40px 106px;
+    animation: swing 6s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+    from {
+        transform: rotate(-24deg);
+    }
+    to {
+        transform: rotate(24deg);
+    }
+}
