@@ -28,6 +28,9 @@
     --ink-75: rgba(27, 22, 32, 0.75);
     --ink-72: rgba(27, 22, 32, 0.72);
     --ink-65: rgba(27, 22, 32, 0.65);
+    /* background drawings (metronome, bass): the section colour, just a bit darker */
+    --decor-ink: color-mix(in srgb, var(--ink) 4%, transparent);
+    --decor-ink-yellow: color-mix(in srgb, var(--yellow) 92%, var(--black)); /* on the yellow section: the yellow, 8 % darker */
 
     /* fonts (set in app/layout.tsx) */
     --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
