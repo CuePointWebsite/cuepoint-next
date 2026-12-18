@@ -1,4 +1,5 @@
 import { whyItWorks as w } from "@/content/site"
+import { Button } from "@/components/ui/Button"
 import { Eyebrow } from "@/components/ui/Eyebrow"
 import { Heading } from "@/components/ui/Heading"
 import { Section } from "@/components/ui/Section"
@@ -32,6 +33,11 @@ export function WhyItWorks() {
                 ))}
             </div>
 
+            <p className={styles.more}>
+                <Button href={w.more.href} variant="peach">
+                    {w.more.label} <span aria-hidden="true">→</span>
+                </Button>
+            </p>
         </Section>
     )
 }

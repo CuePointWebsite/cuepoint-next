@@ -1,0 +1,96 @@
+/* Landing page: full screen, centred, cream background. */
+.landing {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 48px var(--gutter);
+    background: var(--cream);
+    text-align: center;
+}
+.inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    max-width: 980px;
+    animation: rise 900ms var(--ease-spring) both;
+}
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin: 0;
+    font-weight: 400;
+}
+/* two classes beat the logo's own size, also inside its media queries */
+.heading .logo {
+    font-size: 88px;
+}
+.line {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+}
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 36px;
+    border-radius: 100px;
+    background: var(--purple);
+    color: var(--cream);
+    font-size: 17px;
+    font-weight: 600;
+    transition: transform var(--t-hover) var(--ease-spring);
+}
+.button:hover {
+    transform: scale(var(--hover-scale));
+}
+.arrow {
+    display: inline-block;
+    transition: transform var(--t-hover) var(--ease-spring);
+}
+.button:hover .arrow {
+    transform: translateX(4px);
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .heading .logo {
+        font-size: 72px;
+    }
+    .line {
+        font-size: 40px;
+    }
+}
+@media (max-width: 809.98px) {
+    .inner {
+        gap: 40px;
+    }
+    .heading {
+        gap: 28px;
+    }
+    .heading .logo {
+        font-size: 52px;
+    }
+    .line {
+        font-size: 28px;
+    }
+}

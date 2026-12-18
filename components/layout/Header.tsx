@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useState } from "react"
-import { cta, nav } from "@/content/site"
+import { cta, nav, pages } from "@/content/site"
 import { Button } from "@/components/ui/Button"
 import { Logo } from "@/components/ui/Logo"
 import styles from "./Header.module.css"
@@ -31,7 +31,7 @@ export function Header() {
     return (
         <header className={`${styles.header} ${open ? styles.open : ""}`}>
             <div className={styles.bar}>
-                <a href="#start" className={styles.home} aria-label="CuePoint – back to top" onClick={() => setOpen(false)}>
+                <a href={`${pages.explore}#start`} className={styles.home} aria-label="CuePoint – to the top of the main page" onClick={() => setOpen(false)}>
                     <Logo />
                 </a>
 
