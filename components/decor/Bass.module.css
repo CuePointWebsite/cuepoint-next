@@ -1,0 +1,138 @@
+/*
+ * One cycle = 4.8 s = 4 beats of 1.2 s. Pluck and notes use the same cycle, so they
+ * stay together. The beats are swung: the 2nd and 5th/6th hits come "late".
+ */
+.wrap {
+    position: relative;
+    /* height comes from the place where it is used */
+    aspect-ratio: 2 / 5;
+    color: var(--metronome-color, var(--decor-ink));
+}
+.bass {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.body,
+.line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.solid {
+    fill: currentColor;
+}
+.strings path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.7;
+}
+.tremble {
+    fill: currentColor;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pluck 4.8s ease-out infinite;
+}
+/* the whole bass rocks slowly, one way = 2.4 s */
+.sway {
+    transform-box: view-box;
+    transform-origin: 60px 288px;
+    animation: sway 2.4s ease-in-out infinite alternate;
+}
+
+/* each note: the track flies to the right, the note inside swings up and down */
+.track {
+    position: absolute;
+    left: 50%;
+    top: 67%;
+    width: 26px;
+    margin-left: -13px;
+    opacity: 0;
+    animation: fly 4.8s linear var(--delay) infinite;
+}
+.note {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    animation: bob 1.2s ease-in-out calc(var(--delay) * -1) infinite alternate;
+}
+.note path {
+    fill: none;
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-2deg);
+    }
+    to {
+        transform: rotate(2deg);
+    }
+}
+/* hits at 0 s, 0.8 s, 1.2 s, 2.4 s, 3.2 s and 3.6 s of the 4.8 s cycle */
+@keyframes pluck {
+    0%,
+    16.67%,
+    25%,
+    50%,
+    66.67%,
+    75% {
+        opacity: 1;
+        transform: scaleX(1.3);
+    }
+    7%,
+    23.5%,
+    33%,
+    58%,
+    73.5%,
+    83% {
+        opacity: 0;
+        transform: scaleX(0.1);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes fly {
+    0% {
+        opacity: 0;
+        transform: translateX(0) scale(0.6);
+    }
+    6% {
+        opacity: 1;
+    }
+    96% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        /* far enough to disappear behind the video card */
+        transform: translateX(var(--travel, 600px)) scale(1);
+    }
+}
+@keyframes bob {
+    from {
+        transform: translateY(calc(var(--amp) * -1)) rotate(-10deg);
+    }
+    to {
+        transform: translateY(var(--amp)) rotate(10deg);
+    }
+}
+
+/* no motion: just the bass, no notes */
+@media (prefers-reduced-motion: reduce) {
+    .track,
+    .tremble {
+        display: none;
+    }
+    .sway {
+        animation: none;
+    }
+}

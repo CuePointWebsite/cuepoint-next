@@ -40,6 +40,33 @@
 .buttons a {
     min-width: 223px;
 }
+/* decorative metronome in the background, as tall as the hero – desktop only for now */
+.metronome {
+    display: none;
+}
+@media (min-width: 1200px) {
+    .hero {
+        isolation: isolate; /* so the metronome can sit behind the text, above the hero colour */
+    }
+    .inner {
+        position: relative;
+    }
+    .metronome {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        left: calc(var(--gutter) + 40px);
+        top: calc(var(--header-h) + 16px);
+        bottom: 24px;
+        height: calc(100% - var(--header-h) - 40px);
+        pointer-events: none;
+        transition: opacity 1200ms ease;
+    }
+    /* set on <html> by ActionStage when the second metronome takes over */
+    :global(:root[data-metronome="two"]) .metronome {
+        opacity: 0;
+    }
+}
 .image {
     width: 100%;
     height: auto;

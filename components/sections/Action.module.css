@@ -1,5 +1,6 @@
 .section {
     padding-bottom: 110px;
+    isolation: isolate; /* the background metronome sits behind the text, above the yellow */
 }
 .grid {
     display: grid;

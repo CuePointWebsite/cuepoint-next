@@ -17,6 +17,7 @@
 }
 .about {
     padding-top: 84px;
+    isolation: isolate; /* the band sits behind the text, above the section colour */
 }
 .onPurple h2 {
     color: var(--cream);

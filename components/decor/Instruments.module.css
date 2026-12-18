@@ -1,0 +1,165 @@
+.drawing {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+    color: inherit;
+}
+.line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.drawing * {
+    transform-box: fill-box;
+}
+
+/* drums: hits at 0 s, 0.8 s, 1.2 s, 2.4 s, 3.2 s and 3.6 s of the 4.8 s cycle (swung, with a rest) */
+.hat {
+    animation: hat 4.8s ease-out infinite;
+}
+.snare {
+    transform-origin: center;
+    animation: snare 4.8s ease-out infinite;
+}
+.crash {
+    transform-origin: 50% 100%;
+    animation: crash 4.8s ease-out infinite;
+}
+.kick {
+    transform-origin: center;
+    animation: kick 4.8s ease-out infinite;
+}
+
+/* trumpet: rocks a little, valves are pressed in the same pattern */
+.trumpet {
+    transform-origin: 90% 50%;
+    animation: rock 2.4s ease-in-out infinite alternate;
+}
+.valve {
+    animation: press 4.8s ease-out infinite;
+}
+.valve1 {
+    animation-delay: 0s;
+}
+.valve2 {
+    animation-delay: 0.4s;
+}
+.valve3 {
+    animation-delay: 0.8s;
+}
+
+/* truck: wheels turn, the body bounces a bit */
+.wheel {
+    transform-box: view-box;
+    animation: spin 0.7s linear infinite;
+}
+.truckBody {
+    animation: bounce 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes hat {
+    0%,
+    16.67%,
+    25%,
+    50%,
+    66.67%,
+    75% {
+        transform: translateY(3px);
+    }
+    5%,
+    21.67%,
+    30%,
+    55%,
+    71.67%,
+    80% {
+        transform: translateY(0);
+    }
+}
+@keyframes snare {
+    0%,
+    25%,
+    75% {
+        transform: translateY(1.5px);
+    }
+    6%,
+    31%,
+    81% {
+        transform: translateY(0);
+    }
+}
+@keyframes crash {
+    0%,
+    50% {
+        transform: rotate(4deg);
+    }
+    14%,
+    64% {
+        transform: rotate(-1.5deg);
+    }
+    28%,
+    78%,
+    100% {
+        transform: rotate(0);
+    }
+}
+@keyframes kick {
+    0%,
+    50% {
+        transform: scale(0.985);
+    }
+    8%,
+    58% {
+        transform: scale(1);
+    }
+}
+@keyframes rock {
+    from {
+        transform: rotate(-2deg);
+    }
+    to {
+        transform: rotate(2deg);
+    }
+}
+@keyframes press {
+    0%,
+    16.67%,
+    50%,
+    66.67% {
+        transform: translateY(3px);
+    }
+    6%,
+    22%,
+    56%,
+    72%,
+    100% {
+        transform: translateY(0);
+    }
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-1.5px);
+    }
+}
+
+/* the movements only run while the instrument is "on" (data-on is set by the parent) */
+:global([data-on="false"]) .drawing * {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawing * {
+        animation: none !important;
+    }
+}

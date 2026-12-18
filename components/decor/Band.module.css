@@ -1,0 +1,68 @@
+/* desktop only for now – phones and tablets get nothing */
+.band {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .band {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1; /* behind the text; the section creates its own stacking context */
+        pointer-events: none;
+        color: var(--decor-ink);
+        overflow: hidden; /* the truck drives in from outside the lane */
+    }
+    /* same left and right edge as the page content */
+    .lane {
+        position: absolute;
+        left: calc((100% - min(100%, var(--page-max))) / 2 + var(--gutter));
+        width: calc(min(100%, var(--page-max)) - 2 * var(--gutter));
+        top: 40px;
+        bottom: 28px;
+    }
+    /* a player stands on the floor of the lane, centred on --x */
+    .slot {
+        position: absolute;
+        bottom: 0;
+        left: calc(var(--x) * 1%);
+        height: var(--h);
+        transform: translateX(-50%);
+    }
+    .bassDrawing {
+        height: 100%;
+    }
+    .figure {
+        height: 100%;
+        opacity: 0;
+        transition:
+            opacity 1600ms ease,
+            transform 1800ms ease-out;
+    }
+    .slot[data-on="true"] .figure {
+        opacity: 1;
+        transform: none;
+    }
+    /* nothing moves while a player is not in */
+    .slot[data-on="false"] * {
+        animation-play-state: paused;
+    }
+
+    /* how each player comes in */
+    .bass .figure {
+        transition-duration: 1600ms;
+    }
+    .drum .figure {
+        transform: translateY(24px);
+    }
+    .trumpet .figure {
+        transform: translateY(-18px);
+    }
+    /* the truck drives in from the right */
+    .truck .figure {
+        transform: translateX(60vw);
+        transition:
+            opacity 600ms ease,
+            transform 3600ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+}

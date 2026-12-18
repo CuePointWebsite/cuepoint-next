@@ -1,0 +1,75 @@
+/* desktop only for now – phones and tablets get nothing */
+.stream {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .stream {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: inherit;
+    }
+    /* the track is as big as the lane, so a translate in % moves the note across the lane */
+    .track {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+    }
+    .stream[data-on="true"] .track {
+        /* one phrase, played once. 3.6 s must match FLIGHT_MS in Band.tsx */
+        animation: fly 3.6s linear var(--delay) 1;
+    }
+    .pos {
+        position: absolute;
+        left: calc(var(--from) * 1%);
+        bottom: calc(var(--y0) * 1%);
+        width: 22px;
+        margin-left: -11px;
+    }
+    .note {
+        display: block;
+        width: 100%;
+        height: auto;
+        fill: currentColor;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        animation: bob 1.2s ease-in-out calc(var(--delay) * -1) infinite alternate;
+    }
+    .note path {
+        fill: none;
+    }
+}
+
+@keyframes fly {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    8% {
+        opacity: 1;
+    }
+    92% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx) * 1%), calc(var(--dy) * 1%));
+    }
+}
+@keyframes bob {
+    from {
+        transform: translateY(calc(var(--amp) * -1)) rotate(-10deg);
+    }
+    to {
+        transform: translateY(var(--amp)) rotate(10deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stream {
+        display: none;
+    }
+}
