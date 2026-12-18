@@ -1,6 +1,6 @@
 # CuePoint website (Next.js)
 
-The website **cue-point.se**, rebuilt as code. One page, in English.
+The website **cue-point.se**, rebuilt as code. Three pages, in English: a landing page (`/`), the main page (`/explore/`) and a research page (`/science/`).
 
 - Built with **Next.js** (React + TypeScript). The build creates plain HTML,
   CSS and JS files in `out/`.
@@ -30,10 +30,13 @@ You can also ask Claude Code: *"Change the hero text to …"*.
 content/site.ts          all text, links, images, videos
 app/
   layout.tsx             fonts, page title, Google/social preview (SEO)
-  page.tsx               the order of the sections on the page
+  page.tsx               landing page: logo, one line, "Enter the room"
+  explore/page.tsx       main page: the order of the sections
+  science/page.tsx       research page ("The science behind the practice")
   globals.css            colours, fonts, spacing (design tokens)
   robots.ts, sitemap.ts  for search engines
 components/
+  landing/               Landing (the first screen on /)
   layout/                Header (with mobile menu), Footer
   sections/              one file per section (Hero, Team, Topics, …)
   ui/                    small building blocks (Button, Heading, Section, …)

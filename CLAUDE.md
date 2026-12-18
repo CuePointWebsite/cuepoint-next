@@ -10,7 +10,11 @@ change anything. Talk to the team in **simple, short words**.
   (`netlify.toml`). Domain and e-mail are at Strato – never touch MX records.
 - There is **no server**. Do not add API routes, server actions, middleware,
   `next/image` optimisation, cookies or anything that needs Node at runtime.
-- One page (`app/page.tsx`). Navigation scrolls to section `id`s.
+- Three pages: `/` (`app/page.tsx`, landing: logo, one line, "Enter the
+  room" button), `/explore/` (`app/explore/page.tsx`, the main page with all
+  sections) and `/science/` (`app/science/page.tsx`, research). Navigation
+  scrolls to section `id`s on `/explore/`. Paths live in `pages` in
+  `content/site.ts`.
   "Start a conversation" and contact links are `mailto:`.
 
 ## Hard rules
@@ -28,11 +32,13 @@ change anything. Talk to the team in **simple, short words**.
 4. **Text goes in `content/site.ts`**, not in components.
 5. **Do not change the design** unless the task asks for it. Use the
    colour and spacing variables in `app/globals.css`, not new hex values.
-6. Business schools in "Why it works" are **examples**. Never call them
+6. Business schools on the Research page (`/science/`) are **examples**. Never call them
    partners or proof that CuePoint works.
-7. Section `id`s are used by links: `start`, `about`, `why-now`, `team`,
-   `why-it-works`, `research`, `difference`, `spotlights` (Topics), `berlin-science-week`,
-   `partners`, `contact`. Renaming one breaks the nav.
+7. Section `id`s are used by links. On `/explore/`: `start`, `action`,
+   `about`, `team`, `why-it-works`, `spotlights` (Topics),
+   `berlin-science-week`, `partners`, `contact`. On `/science/`: `research`,
+   `contact`. Renaming one breaks the nav. Old links like `/#team` are sent
+   on to `/explore/#team` by a small script in `app/page.tsx`.
 
 8. **No media or text from authors without rights clearance** (`docs/rights/`,
    ADR-0003). Check the register (private rights store) and the PR template. Never commit consent

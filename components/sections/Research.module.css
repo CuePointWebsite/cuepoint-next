@@ -3,6 +3,12 @@
 .section h3 {
     color: var(--ink);
 }
+/* as the first section of the /science/ page: start below the fixed header */
+.first {
+    padding-top: calc(var(--header-h) + 72px);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
 .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

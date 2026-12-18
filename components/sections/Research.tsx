@@ -18,13 +18,13 @@ function ExternalLink({ href, label, context }: { href: string; label: string; c
 }
 
 /** "The science behind the practice": precedents at business schools + selected research. */
-export function Research() {
+export function Research({ first = false }: { first?: boolean }) {
     return (
-        <Section id="research" tone="lavender" spacing="large" labelledBy="research-title" className={styles.section}>
+        <Section id="research" tone="lavender" spacing="large" labelledBy="research-title" className={`${styles.section} ${first ? styles.first : ""}`}>
             <div className={styles.top}>
                 <div>
                     <Eyebrow>{r.label}</Eyebrow>
-                    <Heading id="research-title">{r.title}</Heading>
+                    <Heading id="research-title" as={first ? "h1" : "h2"}>{r.title}</Heading>
                 </div>
                 <div className={styles.topText}>
                     {r.text.map((p) => (

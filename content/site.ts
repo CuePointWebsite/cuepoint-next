@@ -21,13 +21,32 @@ export const site = {
     ogImage: "/og-image.jpg",
 }
 
-/** Navigation in the header. `href` must match a section `id` below. */
+/**
+ * The site has three pages:
+ *   /          – landing page (one line, logo, button)
+ *   /explore/  – the main page with all sections
+ *   /science/  – "The science behind the practice"
+ */
+export const pages = {
+    landing: "/",
+    explore: "/explore/",
+    science: "/science/",
+}
+
+/** Landing page (cue-point.se): logo, one line and a button into the site. */
+export const landing = {
+    line: "In the age of AI, the arts teach us the skills that matter.",
+    button: { label: "Enter the room", href: pages.explore },
+}
+
+/** Navigation in the header. `#…` must match a section `id` on the explore page. */
 export const nav = [
-    { label: "About", href: "#about" },
-    { label: "Team", href: "#team" },
-    { label: "Why it works", href: "#why-it-works" },
-    { label: "Spotlights", href: "#spotlights" },
-    { label: "Partners", href: "#partners" },
+    { label: "About", href: `${pages.explore}#about` },
+    { label: "Team", href: `${pages.explore}#team` },
+    { label: "Why it works", href: `${pages.explore}#why-it-works` },
+    { label: "Spotlights", href: `${pages.explore}#spotlights` },
+    { label: "Partners", href: `${pages.explore}#partners` },
+    { label: "Research", href: pages.science },
 ]
 
 export const cta = { label: "Start a conversation", href: `mailto:${site.email}` }
@@ -69,14 +88,6 @@ export const about = {
     ],
 }
 
-export const humanSkills = {
-    label: "Why now",
-    title: "Human skills in the age of AI.",
-    text: [
-        "As technology transforms the way we work, our ability to listen, adapt, collaborate and respond creatively becomes increasingly important.",
-        "CuePoint creates a space to practise these capabilities through live musical interaction.",
-    ],
-}
 
 export const team = {
     label: "The Team",
@@ -118,6 +129,7 @@ export const team = {
 export const whyItWorks = {
     label: "Ask the professor",
     title: "Why it works.",
+    more: { label: "The science behind the practice", href: "/science/" },
     intro: {
         title: ["Professor", "Niklas Egels Zandén"],
         text: "on the role of art and music in developing the skills traditional leadership training struggles to reach.",
@@ -217,29 +229,6 @@ export const research = {
     },
 }
 
-export const difference = {
-    label: "What makes CuePoint different",
-    title: "Leadership, rehearsed.",
-    text: "CuePoint offers a training environment for leadership and collaboration — not just a musical experience, or a talk about what business can learn from jazz.",
-    items: [
-        {
-            title: "Live and unscripted",
-            text: "Participants face situations that genuinely arise in the moment.",
-        },
-        {
-            title: "Experiential",
-            text: "Skills are experienced and practised, not just discussed.",
-        },
-        {
-            title: "Research-informed",
-            text: "Academic knowledge combined with professional musical experience.",
-        },
-        {
-            title: "Accessible to everyone",
-            text: "No musical experience required.",
-        },
-    ],
-}
 
 /**
  * Topics. `color` is one of: peach, purple, yellow, lavender, terracotta, salmon.
